@@ -63,8 +63,7 @@ def orders_of(book, phone_text):
     phone = "".join(phone_text.split())
     if phone not in book["by_phone"]:       # Kiểm tra khách có đơn không
         raise ValueError(f"Khách {phone} chưa có đơn")
-
-    return book["by_phone"][phone].copy()   # Trả danh sách mã đơn
+    return book["by_phone"][phone]   # Trả danh sách mã đơn
 
 
 def top_medicine(book, phone_text):
