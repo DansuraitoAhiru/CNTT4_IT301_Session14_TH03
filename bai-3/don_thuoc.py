@@ -68,12 +68,10 @@ def orders_of(book, phone_text):
 
 def top_medicine(book, phone_text):
     """(mã thuốc, tổng số lượng) khách mua nhiều nhất; bằng nhau thì thuốc xuất hiện trước."""
-    phone = "".join(phone_text.split())
-    if phone not in book["by_phone"]:       # Kiểm tra khách có đơn không
-        raise ValueError(f"Khách {phone} chưa có đơn")
+    ds_ma = orders_of(book, phone_text)
 
     totals = {}    # lưu lại tổng số lượng từng thuốc
-    for ma in book["by_phone"][phone]:      # Duyệt đơn của khách
+    for ma in ds_ma:      # Duyệt đơn của khách
         items = book["orders"][ma]["items"] # Lấy danh sách thuốc trong đơn
         for ma_thuoc, so_luong in items:    # Duyệt từng thuốc
             if ma_thuoc not in totals:      # Nếu thuốc chưa có
